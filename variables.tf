@@ -232,7 +232,7 @@ EOT
         v.async_inference_config == null || (v.async_inference_config.output_config.s3_failure_path == null || ((can(regex("^(https|s3)://([^/])/?(.*)$", v.async_inference_config.output_config.s3_failure_path))) && (length(v.async_inference_config.output_config.s3_failure_path) >= 1 && length(v.async_inference_config.output_config.s3_failure_path) <= 512)))
       )
     ])
-    error_message = "all of: must be between 1 and 512 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 512 characters"
   }
   validation {
     condition = alltrue([
@@ -240,7 +240,7 @@ EOT
         v.async_inference_config == null || ((can(regex("^(https|s3)://([^/])/?(.*)$", v.async_inference_config.output_config.s3_output_path))) && (length(v.async_inference_config.output_config.s3_output_path) >= 1 && length(v.async_inference_config.output_config.s3_output_path) <= 512))
       )
     ])
-    error_message = "all of: must be between 1 and 512 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 512 characters"
   }
   validation {
     condition = alltrue([
@@ -248,7 +248,7 @@ EOT
         v.data_capture_config == null || (v.data_capture_config.capture_content_type_header == null || (v.data_capture_config.capture_content_type_header.csv_content_types == null || (alltrue([for x in v.data_capture_config.capture_content_type_header.csv_content_types : (can(regex("^[0-9A-Za-z](-*[0-9A-Za-z])*\\/[0-9A-Za-z](-*[0-9A-Za-z.])*", x))) && (length(x) >= 1 && length(x) <= 256)]))))
       )
     ])
-    error_message = "all of: must be between 1 and 256 characters"
+    error_message = "all of: must match ^[0-9A-Za-z](-*[0-9A-Za-z])*\\/[0-9A-Za-z](-*[0-9A-Za-z.])*; must be between 1 and 256 characters"
   }
   validation {
     condition = alltrue([
@@ -256,7 +256,7 @@ EOT
         v.data_capture_config == null || (v.data_capture_config.capture_content_type_header == null || (v.data_capture_config.capture_content_type_header.json_content_types == null || (alltrue([for x in v.data_capture_config.capture_content_type_header.json_content_types : (can(regex("^[0-9A-Za-z](-*[0-9A-Za-z])*\\/[0-9A-Za-z](-*[0-9A-Za-z.])*", x))) && (length(x) >= 1 && length(x) <= 256)]))))
       )
     ])
-    error_message = "all of: must be between 1 and 256 characters"
+    error_message = "all of: must match ^[0-9A-Za-z](-*[0-9A-Za-z])*\\/[0-9A-Za-z](-*[0-9A-Za-z.])*; must be between 1 and 256 characters"
   }
   validation {
     condition = alltrue([
@@ -264,7 +264,7 @@ EOT
         v.data_capture_config == null || ((can(regex("^(https|s3)://([^/])/?(.*)$", v.data_capture_config.destination_s3_uri))) && (length(v.data_capture_config.destination_s3_uri) >= 1 && length(v.data_capture_config.destination_s3_uri) <= 512))
       )
     ])
-    error_message = "all of: must be between 1 and 512 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 512 characters"
   }
   validation {
     condition = alltrue([
@@ -288,7 +288,7 @@ EOT
         alltrue([for item in v.production_variants : (item.core_dump_config == null || ((can(regex("^(https|s3)://([^/])/?(.*)$", item.core_dump_config.destination_s3_uri))) && (length(item.core_dump_config.destination_s3_uri) >= 1 && length(item.core_dump_config.destination_s3_uri) <= 512)))])
       )
     ])
-    error_message = "all of: must be between 1 and 512 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 512 characters"
   }
   validation {
     condition = alltrue([
@@ -376,7 +376,7 @@ EOT
         v.shadow_production_variants == null || alltrue([for item in v.shadow_production_variants : (item.core_dump_config == null || ((can(regex("^(https|s3)://([^/])/?(.*)$", item.core_dump_config.destination_s3_uri))) && (length(item.core_dump_config.destination_s3_uri) >= 1 && length(item.core_dump_config.destination_s3_uri) <= 512)))])
       )
     ])
-    error_message = "all of: must be between 1 and 512 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 512 characters"
   }
   validation {
     condition = alltrue([
